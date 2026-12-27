@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Siddheshawar Downloader</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--gold:#d8ad55;--gold2:#f5d98e;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39290f 0%,#111 35%,var(--bg) 72%);color:#f8f4ea;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh}
+.wrap{width:min(1080px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1.2px}.logo{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold2);font-weight:900;box-shadow:0 0 20px #d8ad5522}.tag{font-size:12px;color:var(--gold2);border:1px solid #80612d;border-radius:30px;padding:6px 11px}
+main{padding:55px 0 70px;text-align:center}.eyebrow{color:var(--gold2);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}h1{font-size:clamp(34px,7vw,66px);line-height:1.05;margin:14px 0;background:linear-gradient(110deg,#fff0c3,#d8ad55 55%,#fff0c3);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:#c6c0b3;max-width:620px;margin:0 auto 30px}.panel{max-width:760px;margin:30px auto 0;padding:24px;background:linear-gradient(145deg,#171717,#0e0e0e);border:1px solid #6d542b;border-radius:22px;box-shadow:0 18px 60px #0009,0 0 35px #d8ad5510;text-align:left}
+label{display:block;color:#e7d4a6;font-size:13px;font-weight:700;margin-bottom:9px}.inputrow{display:flex;gap:10px}.url{flex:1;min-width:0;background:#080808;color:white;border:1px solid #4d4029;border-radius:12px;padding:16px;font-size:15px;outline:none}.url:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8ad5520}.btn{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(135deg,#f5d98e,#bd8731);color:#171008;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}.hint{color:#9d978b;font-size:12px;margin:10px 2px 0}.status{display:none;margin-top:16px;padding:13px;border-radius:12px;background:#211b10;border:1px solid #72582c;color:#f3d99f}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px auto 0;max-width:900px;text-align:left}.feature{background:#111;border:1px solid #29231a;border-radius:16px;padding:18px}.feature b{display:block;color:var(--gold2);margin-bottom:5px}.feature span{font-size:13px;color:#aaa}.note{max-width:760px;margin:22px auto 0;color:#928c80;font-size:12px;text-align:left}.channels{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.channels a{color:var(--gold2);border:1px solid #71572c;border-radius:10px;padding:9px 12px;text-decoration:none;font-size:13px}footer{border-top:1px solid #28231b;color:#777;text-align:center;padding:22px;font-size:12px}
+@media(max-width:640px){.top{padding:16px 0}.tag{display:none}main{padding:38px 0 50px}.panel{padding:17px}.inputrow{flex-direction:column}.btn{width:100%}.features{grid-template-columns:1fr}.sub{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">SD</div><span>SIDDHESHAWAR<br>DOWNLOADER</span></div><span class="tag">PREMIUM • GOLD EDITION</span></header>
+<main>
+<div class="eyebrow">Fast • Simple • Ad-free</div>
+<h1>Download Smarter.</h1>
+<p class="sub">A clean, premium video link workspace for desktop and mobile. Paste a supported link to check whether an authorized download is available.</p>
+<section class="panel">
+<label for="videoUrl">PASTE YOUR VIDEO LINK</label>
+<div class="inputrow"><input id="videoUrl" class="url" type="url" placeholder="https://example.com/your-video" autocomplete="url"><button class="btn" id="checkBtn">Check link</button></div>
+<p class="hint">Only download videos you own or have permission to save. Platform restrictions and DRM are not bypassed.</p>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+<div class="features">
+<div class="feature"><b>PC + Phone Ready</b><span>Responsive layout for mobile, tablet and desktop screens.</span></div>
+<div class="feature"><b>No Advertisements</b><span>No ad banners, forced popups or promotional overlays in this design.</span></div>
+<div class="feature"><b>Lightweight Interface</b><span>No heavy animation; respects reduced-motion settings.</span></div>
+</div>
+<p class="note"><strong>Subscription access:</strong> The requested first-use/second-use channel prompt can be added, but genuine YouTube subscription verification needs a secure backend and supported Google authorization. A browser-only “I subscribed” button cannot verify it.</p>
+<div class="channels"><a href="https://www.youtube.com/@Pitaraverse2.0" target="_blank" rel="noopener">Pitaraverse2.0 channel</a><a href="https://www.youtube.com/@Seeninjodhpur" target="_blank" rel="noopener">Seeninjodhpur channel</a></div>
+</main>
+</div>
+<footer>© <span id="year"></span> Siddheshawar Downloader • Premium Gold &amp; Black</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const input=document.getElementById('videoUrl'),status=document.getElementById('status');
+document.getElementById('checkBtn').addEventListener('click',()=>{
+  const raw=input.value.trim();
+  status.style.display='block';
+  try{
+    const u=new URL(raw);
+    if(!['http:','https:'].includes(u.protocol)) throw new Error();
+    status.textContent='Link format looks valid. Actual download options require a backend that supports this source and confirms download permission.';
+  }catch(e){status.textContent='Please paste a valid http:// or https:// link.';}
+});
+</script>
+</body>
+</html>
